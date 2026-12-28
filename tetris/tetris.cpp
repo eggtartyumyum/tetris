@@ -219,7 +219,6 @@ char background[22][12] =
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
@@ -231,25 +230,121 @@ char background[22][12] =
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
     { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
+    { 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
 };
 
-char block_L[4][4] =
-{
-    { 0, 0, 0, 0 },
-    { 0, 1, 0, 0 },
-    { 0, 1, 1, 1 },
-    { 0, 0, 0, 0 }
+//char block_L[4][4] =
+//{
+//    { 0, 0, 0, 0 },
+//    { 0, 1, 0, 0 },
+//    { 0, 1, 1, 1 },
+//    { 0, 0, 0, 0 }
+//};  // 2차원 배열
+
+// block_L[회전][가로줄][세로줄] (3차원 버전)
+//char block_L[4][4][4] = {
+//    {
+//        { 0, 0, 0, 0 },
+//        { 0, 1, 0, 0 },
+//        { 0, 1, 1, 1 },
+//        { 0, 0, 0, 0 }
+//    },
+//    {
+//        { 0, 0, 0, 0 },
+//        { 0, 1, 1, 0 },
+//        { 0, 1, 0, 0 },
+//        { 0, 1, 0, 0 }
+//    },
+//    {
+//        { 0, 0, 0, 0 },
+//        { 1, 1, 1, 0 },
+//        { 0, 0, 1, 0 },
+//        { 0, 0, 0, 0 }
+//    },
+//    {
+//        { 0, 0, 1, 0 },
+//        { 0, 0, 1, 0 },
+//        { 0, 1, 1, 0 },
+//        { 0, 0, 0, 0 }
+//    },
+//
+//
+//};
+
+// 4차원 배열 block_L[블락 종류][회전][가로줄][세로줄]
+char block[2][4][4][4] = {
+    //블락 L
+    {
+        {
+            { 0, 0, 0, 0 },
+            { 0, 1, 0, 0 },
+            { 0, 1, 1, 1 },
+            { 0, 0, 0, 0 }
+        },
+        {
+            { 0, 0, 0, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 1, 0, 0 },
+            { 0, 1, 0, 0 }
+        },
+        {
+            { 0, 0, 0, 0 },
+            { 1, 1, 1, 0 },
+            { 0, 0, 1, 0 },
+            { 0, 0, 0, 0 }
+        },
+        {
+            { 0, 0, 1, 0 },
+            { 0, 0, 1, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 0, 0, 0 }
+        }
+
+    },
+    // 블락 ㅁ
+    {
+        {
+            { 0, 0, 0, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 0, 0, 0 }
+        },
+        {
+            { 0, 0, 0, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 0, 0, 0 }
+        },
+        {
+            { 0, 0, 0, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 0, 0, 0 }
+        },
+        {
+            { 0, 0, 0, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 1, 1, 0 },
+            { 0, 0, 0, 0 }
+        }
+    }
 };
 
-void make_background()
+int x = 3;
+int y = 1;
+int count = 0;
+int rotate = 0;
+int which_block = 0;
+
+void make_background() // background 가로 22줄을 실행하기 위한 for문
 {
     for (int j = 0; j < 22; j++)
     {
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 12; i++) // background 세로 12줄을 실행하기 위한 for문
         {
-            if (background[j][i] == 1)
+            if (background[j][i] == 1) // background = 1이면 *를 출력
             {
             gotoxy(i, j);
             printf("*");
@@ -263,21 +358,123 @@ void make_background()
         }
         
     }
+} 
+
+void make_background_value()
+{
+    for (int j = 0; j < 22; j++)
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            if (background[j][i] > 1)
+            {
+                if ((i > 0 && i < 11) && (j > 0 && j < 21))
+                { 
+                    if (which_block == 0)
+                    {
+                        setcolor(4, 0);
+                        gotoxy(i + 15, j);
+                        printf("2");
+                    }
+                    else if (which_block == 1)
+                    {
+                        setcolor(9, 0);
+                        gotoxy(i + 15, j);
+                        printf("3");
+                    }
+                     
+                   //gotoxy(i + 15, j);
+                   //printf("1");
+                }
+                else
+                {
+                    setcolor(7, 0);
+                    gotoxy(i + 15, j);
+                    printf("1");
+                }
+            }
+
+            else
+            {
+                setcolor(7, 0);
+                gotoxy(i + 15, j);
+                printf("0");
+            }
+
+        }
+    }
 }
 
 
-void make_block(int x, int y)
+//void make_background_value()
+//{
+//    for (int j = 1; j < 21; j++)
+//    {
+//        for (int i = 1; i < 11; i++)
+//        {
+//            if (background[j][i] == 1)
+//            {
+//                setcolor(4, 0);
+//                gotoxy(i + 15, j);
+//                printf("1");
+//            }
+//            
+//            else
+//            {
+//                setcolor(7, 0);
+//                gotoxy(i + 15, j);
+//                printf("0");
+//            }
+//            
+//        }
+//    }
+//    for (int j = 0; j < 22; j++)
+//    {
+//        setcolor(7, 0);
+//        gotoxy(15, j);
+//        printf("1");
+//
+//        setcolor(7, 0);
+//        gotoxy(26, j);
+//        printf("1");
+//    }
+//    for (int i = 1; i < 11; i++)
+//    {
+//        setcolor(7, 0);
+//        gotoxy(i + 15, 0);
+//        printf("1");
+//
+//        setcolor(7, 0);
+//        gotoxy(i + 15, 21);
+//        printf("1");
+//    }
+//  
+//} 내가만든버전
+
+// 테트리스 블락을 출력하기 위한 함수
+void make_block(int x, int y) // x, y: background에서 블락 제일 왼쪽, 위를 가리키는 위치 값
 {
-    for (int j = 0; j < 4; j++)
+    for (int j = 0; j < 4; j++) // j: 가로줄 출력
     {
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 4; i++) // i: 세로줄 출력
         {
-            if (block_L[j][i] == 1)
+            if (block[which_block][rotate][j][i] == 1)
             {
-                gotoxy(i + x, j + y);
-                setcolor(4, 0); // red color
-                printf("*");
+                if (which_block == 0)
+                {
+                    gotoxy(i + x, j + y);
+                    setcolor(4, 0); // red color
+                    printf("*");
+                }
+                else if (which_block == 1)
+                {
+                    gotoxy(i + x, j + y);
+                    setcolor(9, 0); // blue color
+                    printf("*");
+                }
+                
             }
+
             //else if (block_L[j][i] == 0)
             //{
             //    gotoxy(i + x, j + y);
@@ -287,23 +484,54 @@ void make_block(int x, int y)
     }
  }
 
+//블락을 지우는 함수
+//void delete_block(int x, int y)
+//{
+//    for (int j = 0; j < 4; j++)
+//    {
+//        for (int i = 0; i < 4; i++)
+//        {
+//            if (block_L[j][i] == 1 && background[j + y][i + x] == 1)
+//            {
+//                gotoxy(i + x, j + y);
+//                setcolor(7, 0); // gray color
+//                printf("*");
+//            }
+//            else if (block_L[j][i] == 1 && background[j + y][i + x] == 0)
+//            {
+//                gotoxy(i + x, j + y);
+//                setcolor(7, 0); // gray color
+//                printf("-");
+//            }
+//            //else if (block_L[j][i] == 0)
+//            //{
+//            //    gotoxy(i + x, j + y);
+//            //    printf("-");
+//            //}
+//        }
+//    }
+//} // 12.24 목 ver
+
 void delete_block(int x, int y)
 {
     for (int j = 0; j < 4; j++)
     {
         for (int i = 0; i < 4; i++)
         {
-            if (block_L[j][i] == 1 && background[j + y][i + x] == 1)
+            if (block[which_block][rotate][j][i] == 1)
             {
-                gotoxy(i + x, j + y);
-                setcolor(7, 0); // gray color
-                printf("*");
-            }
-            else if (block_L[j][i] == 1 && background[j + y][i + x] == 0)
-            {
-                gotoxy(i + x, j + y);
-                setcolor(7, 0); // gray color
-                printf("-");
+                if (background[j + y][i + x] != 1)
+                {
+                    gotoxy(i + x, j + y);
+                    setcolor(7, 0);  // 7 : gray color
+                    printf("-");
+                }
+                else
+                {
+                    gotoxy(i + x, j + y);
+                    setcolor(7, 0);  // 7 : gray color
+                    printf("*");
+                }
             }
             //else if (block_L[j][i] == 0)
             //{
@@ -314,7 +542,7 @@ void delete_block(int x, int y)
     }
 }
 
-//setcolor(7, 0); // blue color
+//setcolor(7, 0);  // blue color
 int overlap_check(int x, int y)
 {
     int overlap_count = 0;
@@ -322,31 +550,152 @@ int overlap_check(int x, int y)
     for (int j = 0; j < 4; j++)
     {
         for (int i = 0; i < 4; i++)
-        { 
-            if (block_L[j][i] == 1 && background[j+y][i+x] == 1)
+        {
+            if (block[which_block][rotate][j][i] == 1 && background[j + y][i + x] == 1)
             {
                 overlap_count++;
-                gotoxy(i + x, j + y);
-                setcolor(9, 0); 
-                printf("*");
+
+                //gotoxy(i + x, j + y);
+                //setcolor(9, 0); // 9 : 밝은 blue
+                //printf("*");
             }
         }
     }
-    
-    gotoxy(1, 25);
-    printf("overlap_count = %d", overlap_count);
+
+    //gotoxy(1, 25);
+    //printf("overlap_count = %d ", overlap_count);
 
     return overlap_count;
+}
 
+int overlap_check_rotate(int x, int y, int rotate)
+{
+    int overlap_count = 0;
+    int rotate_temp = rotate;
+    rotate_temp++;
+    if (rotate_temp == 4)
+    {
+        rotate_temp = 0;
+    }
+
+
+    for (int j = 0; j < 4; j++)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (block[which_block][rotate_temp][j][i] == 1 && background[j + y][i + x] == 1)
+            {
+                overlap_count++;
+
+            }
+        }
+    }
+
+    return overlap_count;
+}
+
+// insert_block: 블락값 1을 백그라운드 배열에 집어넣는다
+void insert_block(int x, int y)
+{
+    for (int j = 0; j < 4; j++)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (block[which_block][rotate][j][i] == 1) // 블락값이 1이면
+            {
+                if (which_block == 0)
+                {
+                    background[j + y][i + x] = 2;
+                }
+                else if (which_block == 1)
+                {
+                    background[j + y][i + x] = 3;
+                }
+                //background[j + y][i + x] = 1; // x/y를 기준으로 하는 i/j 위치에 값을 넣는다
+                
+            }
+        }
+    }
 }
 
 
-int x = 3;
-int y = 1;
-int count = 0;
+////setcolor(9, 0); // blue color
+//int overlap_check(int x, int y)
+//{
+//    int overlap_count = 0;
+//
+//    for (int j = 0; j < 4; j++)
+//    {
+//        for (int i = 0; i < 4; i++)
+//        { 
+//            if (block_L[j][i] == 1 && background[j+y][i+x] == 1)
+//            {
+//                overlap_count++;
+//                gotoxy(i + x, j + y);
+//                setcolor(9, 0); //blue color
+//                printf("*");
+//            }
+//        }
+//    }
+//    
+//    gotoxy(1, 25);
+//    printf("overlap_count = %d", overlap_count);
+//
+//    return overlap_count;
+//
+//} // 12.24 목 ver
+
+
+//int x = 3;
+//int y = 1;
+//int count = 0;
+//int rotate = 0;
 
 // bit: 1과 0 => 8 bit (1 1 1 1_0 0 0 0) -> 1 byte -> 헥사(0xf0) : 16 bit
 // 32bit 기준 (변수를 담는 공간 - 메모리) char: 1 byte, short: 2 byte,  
+
+// %d 정수, %c 문자, %a 문자열, %x 헥사, %p 포인터 
+// \n: 줄내리기, \r: 캐리지리턴 , \b: back, \t: tab
+
+
+// for(a; b; c)
+// {
+// d
+// }
+// a: 초기값, b: 조건, c: 증감, d: 실행 
+// a -> b -> d, c -> b -> d, c -> b -> d
+
+void line_check(int line_num)
+{
+    int block_number_in_line = 0; 
+
+    // 20번줄(line_num) 10개를 체크해서 별이 몇 개인지 counting한다
+    for (int i = 0; i < 10; i++)
+    {
+        if (background[line_num][i + 1] == 1)
+        {
+            block_number_in_line++;
+        }
+    }
+
+    if (block_number_in_line == 10)
+    {
+        //그 줄(20번줄) 위의 모든 줄을 copy한다. (19번줄 -> 20번줄, 18번줄-> 19번줄 ...)
+        for (int j = line_num; j > 1; j--)
+        {
+            // 위(19번)의 줄의 10개 값을 아래 줄(20번줄)에 모두 복사한다
+            for (int i = 0; i < 10; i++)
+            {
+            background[j][i + 1] = background[j-1][i + 1]; // 19번줄을 20번 줄로 쭈욱 내리고,, 18번줄을 19번 줄로 내리고... 반복
+            }
+
+        }
+        
+        //백그라운드의 백그라운드 값을 다시 업데이트한다
+        make_background();
+        make_background_value();
+    }
+}
 
 void main()
 {  
@@ -365,7 +714,7 @@ void main()
     make_block(x, y);
 
 
-	while (1)    
+	while (1)    // while문 안의 괄호에 0이 아닌 숫자 넣으면 참이다...?
     {
         if (_kbhit())
         {
@@ -373,48 +722,116 @@ void main()
 
             if (key == 'a')
             {
-                delete_block(x, y);
-                x--;
-                make_block(x, y);
+                int overlap_count = overlap_check(x-1, y);
+                if (overlap_count == 0)
+                {
+                    delete_block(x, y);
+                    x--;
+                    make_block(x, y);
+
+                }
+                
             }
             else if (key == 'd')
             {
-                delete_block(x, y);
-                x++;
-                make_block(x, y);
+                int overlap_count = overlap_check(x + 1, y);
+                if (overlap_count == 0)
+                {
+                    delete_block(x, y);
+                    x++;
+                    make_block(x, y);
+                }
             }
             else if (key == 's')
             {
-                delete_block(x, y);
-                y++;
-                make_block(x, y);
+                int overlap_count = overlap_check(x, y+1);
+                if (overlap_count == 0)
+                {
+                    delete_block(x, y);
+                    y++;
+                    make_block(x, y);
+                }
             }
             else if (key == 'w')
             {
-                delete_block(x, y);
-                y--;
-                make_block(x, y);
+                
+
             }
-            
+            else if (key == 'r')
+            {
+                int overlap_count = overlap_check_rotate(x, y, rotate);
+                if (overlap_count == 0)
+                {
+                    delete_block(x, y);
+                    rotate++;
+                    if (rotate == 4)
+                    {
+                        rotate = 0;
+                    }
+                    make_block(x, y);
+                }
+            }
         }
         //--------------------------------
         if (count == 30)
         {
             count = 0; 
 
-            if(y < 18)
-            { 
-                delete_block(x, y);
-                y++;
-                make_block(x, y);
-            }
+             int overlap_count = overlap_check(x, y+1); // 임시로 아래쪽(y+1)을 overlap이 있는지 체크한다
+             if (overlap_count == 0) // 아래쪽 overlap이 없을 때 블락을 지우고 그린다
+             {
+             
+             delete_block(x, y);
+             y++;
+             make_block(x, y);
+             }
+           
             
-            overlap_check(x, y);
+           
+
+
+            //if(y < 18)
+            //{ 
+            //    delete_block(x, y);
+            //    y++;
+            //    make_block(x, y);
+            //}
+            //
+            //overlap_check(x, y);
+
+        
+
+            else // 블락이 바닥에 닿았을 대 블락을 새로 내린다
+            {
+                insert_block(x, y); // background에 블락값을 넣는다
+                make_background_value(); // 백그라운드 값을 출력한다
+
+
+                // 각 라인을 체크하여 10개가 있으면 그 줄을 지우고 내린다.
+                for (int i = 1; i < 21; i++)
+                {
+                    line_check(i);
+                }
+                //line_check(19);
+                //line_check(20); // 20번 줄이 모두 찼는지 체크한다
+                //
+
+                // 새로 내리기 위한 초기화 작업
+                x = 3;
+                y = 1;
+                rotate = 0;
+
+                which_block++;
+                if (which_block == 2)
+                {
+                    which_block = 0;
+                }
+            }
 
         }
         ////--------------------------------
 
-        count++;
+        count++; // count1++ == count = count + 1 != (count1 + 1)
         Sleep(10);
         //--------------------------------
     }
