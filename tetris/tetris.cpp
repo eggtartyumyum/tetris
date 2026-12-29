@@ -477,8 +477,11 @@ int x = 3;
 int y = 1;
 int count = 0;
 int rotate = 0;
-int which_block = 0;
+int which_block = 0;  
 const int which_block_counting = 7;
+char color_array[which_block_counting] = { 4, 9, 2, 5, 6, 3, 8 };
+
+
 
 
 void make_background() // background 가로 22줄을 실행하기 위한 for문
@@ -489,52 +492,63 @@ void make_background() // background 가로 22줄을 실행하기 위한 for문
         {
             if (background[j][i] > 0) // background = 1이면 *를 출력
             {
-                if (background[j][i] == 2)
-                {
-                    setcolor(4, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (background[j][i] == 3)
-                {
-                    setcolor(9, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (background[j][i] == 4)
-                {
-                    setcolor(10, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (background[j][i] == 5)
-                {
-                    setcolor(13, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (background[j][i] == 6)
-                {
-                    setcolor(6, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (background[j][i] == 7)
-                {
-                    setcolor(1, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else if (background[j][i] == 8)
-                {
-                    setcolor(2, 0);
-                    gotoxy(i, j);
-                    printf("*");
-                }
-                else
-                setcolor(7, 0);
                 gotoxy(i, j);
-                printf("*");
+                if (background[j][i] > 1)
+                {
+                    setcolor(background[j][i], 0);
+                    printf("*");
+                }
+                else if (background[j][i] == 1)
+                {
+                    setcolor(7, 0);
+                    printf("*");
+                }
+                //if (background[j][i] == 2)
+                //{
+                //    setcolor(4, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else if (background[j][i] == 3)
+                //{
+                //    setcolor(9, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else if (background[j][i] == 4)
+                //{
+                //    setcolor(10, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else if (background[j][i] == 5)
+                //{
+                //    setcolor(13, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else if (background[j][i] == 6)
+                //{
+                //    setcolor(6, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else if (background[j][i] == 7)
+                //{
+                //    setcolor(1, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else if (background[j][i] == 8)
+                //{
+                //    setcolor(2, 0);
+                //    gotoxy(i, j);
+                //    printf("*");
+                //}
+                //else
+                //setcolor(7, 0);
+                //gotoxy(i, j);
+                //printf("*");
             }
 
             else if (background[j][i] == 0)
@@ -566,69 +580,85 @@ void make_background_value()
     {
         for (int i = 0; i < 12; i++)
         {
-            if (background[j][i] > 0)
+        
+            if (background[j][i] > 1)
             {
-                if ((i > 0 && i < 11) && (j > 0 && j < 21))
-                { 
-                    if (background[j][i] == 2)
-                    {
-                        setcolor(4, 0);
-                        gotoxy(i + 15, j);
-                        printf("2");
-                    }
-                    else if (background[j][i] == 3)
-                    {
-                        setcolor(9, 0);
-                        gotoxy(i + 15, j);
-                        printf("3");
-                    }
-                    else if (background[j][i] == 4)
-                    {
-                        setcolor(10, 0);
-                        gotoxy(i + 15, j);
-                        printf("4");
-                    }
-                    else if (background[j][i] == 5)
-                    {
-                        setcolor(13, 0);
-                        gotoxy(i + 15, j);
-                        printf("5");
-                    }
-                    else if (background[j][i] == 6)
-                    {
-                        setcolor(6, 0);
-                        gotoxy(i + 15, j);
-                        printf("6");
-                    }
-                    else if (background[j][i] == 7)
-                    {
-                        setcolor(1, 0);
-                        gotoxy(i + 15, j);
-                        printf("7");
-                    }
-                    else if (background[j][i] == 8)
-                    {
-                        setcolor(2, 0);
-                        gotoxy(i + 15, j);
-                        printf("8");
-                    }
-                   //gotoxy(i + 15, j);
-                   //printf("1");
-                }
-                else
-                {
-                    setcolor(7, 0);
-                    gotoxy(i + 15, j);
-                    printf("1");
-                }
+                setcolor(background[j][i], 0);
+                gotoxy(i + 15, j);
             }
-
             else
             {
                 setcolor(7, 0);
                 gotoxy(i + 15, j);
-                printf("0");
             }
+
+            printf("%d", background[j][i]);
+
+
+
+        //    if (background[j][i] > 0)
+        //    {
+        //        if ((i > 0 && i < 11) && (j > 0 && j < 21))
+        //        { 
+        //            if (background[j][i] == 2)
+        //            {
+        //                setcolor(4, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("2");
+        //            }
+        //            else if (background[j][i] == 3)
+        //            {
+        //                setcolor(9, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("3");
+        //            }
+        //            else if (background[j][i] == 4)
+        //            {
+        //                setcolor(10, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("4");
+        //            }
+        //            else if (background[j][i] == 5)
+        //            {
+        //                setcolor(13, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("5");
+        //            }
+        //            else if (background[j][i] == 6)
+        //            {
+        //                setcolor(6, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("6");
+        //            }
+        //            else if (background[j][i] == 7)
+        //            {
+        //                setcolor(1, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("7");
+        //            }
+        //            else if (background[j][i] == 8)
+        //            {
+        //                setcolor(2, 0);
+        //                gotoxy(i + 15, j);
+        //                printf("8");
+        //            }
+        //           //gotoxy(i + 15, j);
+        //           //printf("1");
+        //        }
+        //        else
+        //        {
+        //            setcolor(7, 0);
+        //            gotoxy(i + 15, j);
+        //            printf("1");
+        //        }
+        //    }
+
+        //    else
+        //    {
+        //        setcolor(7, 0);
+        //        gotoxy(i + 15, j);
+        //        printf("0");
+        //    }
 
         }
     }
@@ -689,48 +719,51 @@ void make_block(int x, int y) // x, y: background에서 블락 제일 왼쪽, 위를 가리�
         {
             if (block[which_block][rotate][j][i] == 1)
             {
-                if (which_block == 0)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(4, 0); // red color
-                    printf("*");
-                }
-                else if (which_block == 1)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(9, 0); // blue color
-                    printf("*");
-                }
-                else if (which_block == 2)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(10, 0); // green color
-                    printf("*");
-                }
-                else if (which_block == 3)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(13, 0); // purple color
-                    printf("*");
-                }
-                else if (which_block == 4)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(6, 0); // yellow color
-                    printf("*");
-                }
-                else if (which_block == 5)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(1, 0); // blue color
-                    printf("*");
-                }
-                else if (which_block == 6)
-                {
-                    gotoxy(i + x, j + y);
-                    setcolor(2, 0); // gray color
-                    printf("*");
-                }
+                gotoxy(i + x, j + y);
+                setcolor(color_array[which_block], 0);
+                printf("*");
+                //if (which_block == 0)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(4, 0); // red color
+                //    printf("*");
+                //}
+                //else if (which_block == 1)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(9, 0); // blue color
+                //    printf("*");
+                //}
+                //else if (which_block == 2)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(10, 0); // green color
+                //    printf("*");
+                //}
+                //else if (which_block == 3)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(13, 0); // purple color
+                //    printf("*");
+                //}
+                //else if (which_block == 4)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(6, 0); // yellow color
+                //    printf("*");
+                //}
+                //else if (which_block == 5)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(1, 0); // blue color
+                //    printf("*");
+                //}
+                //else if (which_block == 6)
+                //{
+                //    gotoxy(i + x, j + y);
+                //    setcolor(2, 0); // gray color
+                //    printf("*");
+                //}
             }
 
             //else if (block_L[j][i] == 0)
@@ -841,7 +874,7 @@ int overlap_check_rotate(int x, int y, int rotate)
     {
         for (int i = 0; i < 4; i++)
         {
-            if (block[which_block][rotate_temp][j][i] == 1 && background[j + y][i + x] == 1)
+            if (block[which_block][rotate_temp][j][i] == 1 && background[j + y][i + x] > 0)
             {
                 overlap_count++;
 
@@ -861,34 +894,35 @@ void insert_block(int x, int y)
         {
             if (block[which_block][rotate][j][i] == 1) // 블락값이 1이면
             {
-                if (which_block == 0)
-                {
-                    background[j + y][i + x] = 2;
-                }
-                else if (which_block == 1)
-                {
-                    background[j + y][i + x] = 3;
-                }
-                else if (which_block == 2)
-                {
-                    background[j + y][i + x] = 4;
-                }
-                else if (which_block == 3)
-                {
-                    background[j + y][i + x] = 5;
-                }
-                else if (which_block == 4)
-                {
-                    background[j + y][i + x] = 6;
-                }
-                else if (which_block == 5)
-                {
-                    background[j + y][i + x] = 7;
-                }
-                else if (which_block == 6)
-                {
-                    background[j + y][i + x] = 8;
-                }
+                background[j + y][i + x] = color_array[which_block];
+                //if (which_block == 0)
+                //{
+                //    background[j + y][i + x] = 2;
+                //}
+                //else if (which_block == 1)
+                //{
+                //    background[j + y][i + x] = 3;
+                //}
+                //else if (which_block == 2)
+                //{
+                //    background[j + y][i + x] = 4;
+                //}
+                //else if (which_block == 3)
+                //{
+                //    background[j + y][i + x] = 5;
+                //}
+                //else if (which_block == 4)
+                //{
+                //    background[j + y][i + x] = 6;
+                //}
+                //else if (which_block == 5)
+                //{
+                //    background[j + y][i + x] = 7;
+                //}
+                //else if (which_block == 6)
+                //{
+                //    background[j + y][i + x] = 8;
+                //}
                 //background[j + y][i + x] = 1; // x/y를 기준으로 하는 i/j 위치에 값을 넣는다
                 
             }
