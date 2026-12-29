@@ -804,6 +804,23 @@ void make_block(int x, int y) // x, y: background에서 블락 제일 왼쪽, 위를 가리�
 //    }
 //} // 12.24 목 ver
 
+
+void make_ghost_block(int x, int y) // x, y: background에서 블락 제일 왼쪽, 위를 가리키는 위치 값
+{
+    for (int j = 0; j < 4; j++) // j: 가로줄 출력
+    {
+        for (int i = 0; i < 4; i++) // i: 세로줄 출력
+        {
+            if (block[which_block][0][j][i] == 1)
+            {
+                gotoxy(i + x, j + y);
+                setcolor(15, 0);
+                printf("*");              
+            }
+        }
+    }
+}
+
 void delete_block(int x, int y)
 {
     for (int j = 0; j < 4; j++)
@@ -1045,6 +1062,87 @@ void preview_block()
 
 }
 
+void ghost_block()
+{
+    int ghost_y = y; // 현재 위치 복사하기
+
+    while (1)
+    {
+        int overlap_count = overlap_check(x, ghost_y + 1); //아래쪽에 블록이 있는지 검사하기
+
+        if (overlap_count == 0)
+        {
+            ghost_y++;
+        }
+        else
+        {
+            break;
+        }
+    }
+
+    for (int j = 0; j < 4; j++) //계산한 위치에 블록 그리기
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (block[which_block][rotate][j][i] == 1)
+            {
+                gotoxy(i + x, j + ghost_y);
+                setcolor(8, 0);
+                printf("*");
+            }
+        }
+    }
+    
+    //int overlap_check_for_ghost = 1;
+    //while (1)
+    //{
+    //    int overlap_count = overlap_check(x, y + overlap_check_for_ghost); // 임시로 아래쪽(y+1)을 overlap이 있는지 체크한다
+    //    if (overlap_count == 0) // 아래쪽 overlap이 없을 때 블락을 지우고 그린다
+    //    {
+    //        overlap_check_for_ghost++;
+    //    }
+    //    else
+    //    {
+    //        delete_block(x, y + overlap_check_for_ghost);
+    //        //y++;
+    //        make_block(x, y + overlap_check_for_ghost);
+
+    //        break;
+    //    }
+    //}
+}
+
+void ghost_delete_block()
+{
+    make_background();
+    ghost_block();
+    make_block(x, y);
+}
+
+
+char temp_background_line[10] = { 1, 1, 0, 1, 1, 1, 0, 1, 1, 0 };
+// 제일 밑의 줄을 하나 추가하고 모든 줄을 위로 올리는 함수
+void insert_line()
+{
+    for (int j = 1; j < 20; j++)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            background[j][i + 1] = background[j+1][i + 1]; // 2번줄을 1번줄로 올리고, 3번줄을 2번줄로 올리고 ... 반복
+            
+        }
+    }
+
+    for (int i = 0; i < 10; i++)
+    {
+        background[20][i+1] = temp_background_line[i];
+    }
+
+    make_background();
+    make_background_value();
+}
+
+
 void main()
 {  
     // func()
@@ -1063,7 +1161,10 @@ void main()
     preview_block();
 
     caculate_score(0);
-    make_block(x, y);
+
+    ghost_delete_block();
+    //ghost_block();
+    //make_block(x, y);
 
 
 	while (1)    // while문 안의 괄호에 0이 아닌 숫자 넣으면 참이다...?
@@ -1077,10 +1178,13 @@ void main()
                 int overlap_count = overlap_check(x-1, y);
                 if (overlap_count == 0)
                 {
-                    delete_block(x, y);
                     x--;
-                    make_block(x, y);
+                    ghost_delete_block();
+                    //delete_block(x, y);
+                    //x--;
+                    //make_block(x, y);
 
+                    //ghost_block();
                 }
                 
             }
@@ -1089,9 +1193,10 @@ void main()
                 int overlap_count = overlap_check(x + 1, y);
                 if (overlap_count == 0)
                 {
-                    delete_block(x, y);
+                    //delete_block(x, y);
                     x++;
-                    make_block(x, y);
+                    ghost_delete_block();
+                    //make_block(x, y);
                 }
             }
             else if (key == 's')
@@ -1099,14 +1204,32 @@ void main()
                 int overlap_count = overlap_check(x, y+1);
                 if (overlap_count == 0)
                 {
-                    delete_block(x, y);
+                    //delete_block(x, y);
                     y++;
-                    make_block(x, y);
+                    ghost_delete_block();
+                    //make_block(x, y);
                 }
             }
-            else if (key == 'w')
+            else if (key == ' ')
             {
-                
+                while(1)
+                {
+                    int overlap_count = overlap_check(x, y + 1); // 임시로 아래쪽(y+1)을 overlap이 있는지 체크한다
+                    if (overlap_count == 0) // 아래쪽 overlap이 없을 때 블락을 지우고 그린다
+                    {
+                        //delete_block(x, y);
+                        y++;
+                        ghost_delete_block();
+                        //make_block(x, y); 
+                    }
+
+                    else
+                    {
+                        break;
+                    }
+
+                    Sleep(10);
+                }
 
             }
             else if (key == 'r')
@@ -1120,8 +1243,16 @@ void main()
                     {
                         rotate = 0;
                     }
-                    make_block(x, y);
+                    ghost_delete_block();
+                    //make_block(x, y);
                 }
+            }
+            else if (key == 'i')
+            {
+                // 제일 밑에 있는 줄을 임의로 채운다
+                // 그리고 기존의 블락들은 한 줄씩 위로 올린다.
+
+                insert_line();
             }
         }
         //--------------------------------
@@ -1133,9 +1264,10 @@ void main()
              if (overlap_count == 0) // 아래쪽 overlap이 없을 때 블락을 지우고 그린다
              {
              
-             delete_block(x, y);
+             //delete_block(x, y);
              y++;
-             make_block(x, y);
+             ghost_delete_block();
+             //make_block(x, y);
              }
            
             
@@ -1185,6 +1317,7 @@ void main()
                     preview_block_num = 0;
                 }
                 preview_block();
+                ghost_delete_block();
             }
 
         }
@@ -1193,7 +1326,8 @@ void main()
         count++; // count1++ == count = count + 1 != (count1 + 1)
         Sleep(10);
         //--------------------------------
+
     }
 }
-//makeblock
-//setcolor(color_array[which_block], 0);
+
+// 
