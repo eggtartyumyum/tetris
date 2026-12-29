@@ -472,6 +472,7 @@ char block[7][4][4][4] = {
 
 };
 
+void caculate_score(int score); // 프로토타입 선언
 
 int x = 3;
 int y = 1;
@@ -481,8 +482,8 @@ int which_block = 0;
 const int which_block_counting = 7;
 char color_array[which_block_counting] = { 4, 9, 2, 5, 6, 3, 8 };
 
-
-
+int total_score = 0;
+int preview_block_num = 1;
 
 void make_background() // background 가로 22줄을 실행하기 위한 for문
 {
@@ -998,15 +999,50 @@ void line_check(int line_num)
             // 위(19번)의 줄의 10개 값을 아래 줄(20번줄)에 모두 복사한다
             for (int i = 0; i < 10; i++)
             {
-            background[j][i + 1] = background[j-1][i + 1]; // 19번줄을 20번 줄로 쭈욱 내리고,, 18번줄을 19번 줄로 내리고... 반복
+                background[j][i + 1] = background[j - 1][i + 1]; // 19번줄을 20번 줄로 쭈욱 내리고,, 18번줄을 19번 줄로 내리고... 반복
             }
 
         }
-        
+
         //백그라운드의 백그라운드 값을 다시 업데이트한다
         make_background();
         make_background_value();
+
+        total_score += 10;
+        caculate_score(total_score);
+        
+        
+
     }
+}
+
+void caculate_score(int score)
+{
+    gotoxy(0, 25);
+    printf("Total Score = %d", score);
+}
+
+void preview_block()
+{
+    for (int j = 0; j < 4; j++) // j: 가로줄 출력
+    {
+        for (int i = 0; i < 4; i++) // i: 세로줄 출력
+        {
+            if (block[preview_block_num][rotate][j][i] == 1)
+            {
+                gotoxy(i + 30, j);
+                setcolor(color_array[preview_block_num], 0);
+                printf("*");
+            }
+            else if (block[preview_block_num][rotate][j][i] == 0)
+            {
+                gotoxy(i + 30, j);
+                setcolor(7, 0);
+                printf("-");
+            }
+        }
+    }
+
 }
 
 void main()
@@ -1023,6 +1059,10 @@ void main()
     //------------------------------------
 
     make_background();
+    make_background_value();
+    preview_block();
+
+    caculate_score(0);
     make_block(x, y);
 
 
@@ -1138,6 +1178,13 @@ void main()
                 {
                     which_block = 0;
                 }
+
+                preview_block_num++;
+                if (preview_block_num == which_block_counting)
+                {
+                    preview_block_num = 0;
+                }
+                preview_block();
             }
 
         }
